@@ -10,10 +10,12 @@ import { fileURLToPath } from 'node:url';
 
 import path, { dirname } from 'node:path';
 
-import indexRouter from '#routes/index.js';
+import homeRouter from '#routes/index.js';
 import usersRouter from '#routes/users.js';
+
 // Importando la funcion de configuracion de Hbs
 import configureHandlebars from './lib/handlebars.js';
+
 // Importando la configuracion de winston logger
 import logger from './lib/winston.js';
 
@@ -50,7 +52,7 @@ logger.info('🔨 Creando servidor de Archivos Estáticos');
 app.use(express.static(path.join(__dirname, 'public')));
 // debug('🛣️ Registrando rutas');
 logger.info('🛣️ Registrando rutas');
-app.use('/', indexRouter);
+app.use('/', homeRouter);
 app.use('/users', usersRouter);
 
 app.use((req, res, next) => {
