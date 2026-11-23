@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 
 import path, { dirname } from 'node:path';
 
-import homeRouter from '#routes/index.js';
+import { homeRouter, diagRouter } from '#routes/index.js';
 import usersRouter from '#routes/users.js';
 
 // Importando la funcion de configuracion de Hbs
@@ -52,6 +52,10 @@ logger.info('🔨 Creando servidor de Archivos Estáticos');
 app.use(express.static(path.join(__dirname, 'public')));
 // debug('🛣️ Registrando rutas');
 logger.info('🛣️ Registrando rutas');
+// Se enruta solo si estamos en modo dev
+if (process.env.NODE_ENV !== 'production') {
+  app.use('/', diagRouter);
+}
 app.use('/', homeRouter);
 app.use('/users', usersRouter);
 
