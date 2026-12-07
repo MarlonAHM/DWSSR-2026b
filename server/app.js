@@ -10,8 +10,8 @@ import { fileURLToPath } from 'node:url';
 
 import path, { dirname } from 'node:path';
 
-import { homeRouter, diagRouter } from '#routes/index.js';
-import usersRouter from '#routes/users.js';
+// Importamos la función para agregar rutas a la aplicación
+import { addRoutes } from '#routes/index.js';
 
 // Importando la funcion de configuracion de Hbs
 import configureHandlebars from './lib/handlebars.js';
@@ -53,11 +53,8 @@ app.use(express.static(path.join(__dirname, 'public')));
 // debug('🛣️ Registrando rutas');
 logger.info('🛣️ Registrando rutas');
 // Se enruta solo si estamos en modo dev
-if (process.env.NODE_ENV !== 'production') {
-  app.use('/', diagRouter);
-}
-app.use('/', homeRouter);
-app.use('/users', usersRouter);
+// Agregamos las rutas utilizando la función addRoutes
+addRoutes(app);
 
 app.use((req, res, next) => {
   next(createError(404));
