@@ -12,10 +12,8 @@
 
   //Auto Fix al guardar
   "editor.codeActionsOnSave": {
-    "source.fixAll.eslint": "always",
-    "source.fixAll": "always"
+     "source.fixAll.eslint": "always"
   },
-  
-  "editor.formatOnSave": true
+  "css.lint.unknownAtRules": "ignore"
 }
  
